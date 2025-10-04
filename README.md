@@ -1,2 +1,23 @@
-# Phrase-hider-in-images
-Script de esteganografía simple con Tkinter que permite elegir una imagen y ocultar en ella una frase convirtiéndola a hex y añadiéndola al final del archivo. Incluye herramientas para extraer el texto oculto. Usa el método clásico de añadir datos tras la imagen, visible solo en editores hex, similar a técnicas usadas en acertijos como Cicada 3301.
+# Phrase hider in images
+
+Small Python script that appends a marker and a UTF-8 phrase to an image file. It provides a simple Tkinter UI and a CLI for hiding/extracting phrases.
+
+Requirements
+- Python 3.8+
+- Pillow (see requirements.txt)
+
+Usage
+- GUI (recommended):
+  python "Phrase hider in images.py" --gui
+
+- Hide from CLI:
+  python "Phrase hider in images.py" --hide input.png output.png --phrase "secret text"
+
+- Extract from CLI:
+  python "Phrase hider in images.py" --extract output.png
+
+- Quick test (will pick the first PNG found under the script folder):
+  python "Phrase hider in images.py" --test
+
+Notes
+- This method appends data to the file. It is not advanced steganography — anyone opening the file in a hex editor will see the appended bytes. However most image viewers ignore the extra bytes and display the image normally.
